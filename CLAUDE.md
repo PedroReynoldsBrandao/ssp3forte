@@ -38,10 +38,10 @@ Kept here so they survive between sessions. Remove an item when it is done.
 
 **Waiting on Pedro (actions only he can take)**
 
-- **Worker deploy** of commits `11dacf0` (Brazilian confirmation in Brazilian
-  Portuguese) and `f79ee44` (real country code in the order number, `(INT)` for an
-  unknown one). Dry-run: **32.10 KiB** with the `env.FUNNEL` binding. The last deploy
-  Pedro made was 30.49 KiB, after `0d4b109`.
+- **A test order since the Worker deploy of 28 Nov 2026** (32.10 KiB, `f79ee44`, the
+  last Worker change): one on `/br/` with Pedro's own address as the customer email
+  lets the confirmation be read from here through his Gmail — Brazilian wording,
+  total `R$… + €9,00`, `SSP3-Forte(BR)` in the number.
 - **Confirm the internal order emails reach `leptix@gmail.com`.** Never verified from
   here — the Gmail connector reaches only Pedro's own account. Ways to check: search
   `in:anywhere "Novo pedido 2026110201"` in that mailbox (the test order of 2 Nov), or
@@ -55,8 +55,13 @@ Kept here so they survive between sessions. Remove an item when it is done.
   father re-running his check will show whether "Block AI bots" / Bot Fight Mode in
   Cloudflare still needs switching off.
 - **The NIF decision** — see *Who sells*.
-- **Read `/stats`** with the token and share the numbers; nobody has read the funnel
-  in earnest yet.
+- **Funnel, read 16 Nov 2026** (30 days): 228 visits → 29 reached the form (87% lost
+  before it) → 6 started → 3 sent → 3 recorded; one of the three is Pedro's test of
+  2 Nov. Week 8–14 Nov: 64 → 8 → 3 → 0. Most of the loss is before the form, and 23 of
+  29 who reached it never typed anything. Pedro's father thinks the form is the
+  problem; splitting the funnel by country/language and recording the field where
+  people give up were offered, and **Pedro declined** ("não"). Do not re-propose
+  unasked.
 
 **Raised, not done — Pedro said "as coisas pequenas deixa tar, mais tarde trato delas"**
 
@@ -763,9 +768,10 @@ The binding is `FUNNEL`, which is what `worker.js` reads as `env.FUNNEL`. Cloudf
 own snippet after `d1 create` suggests `ssp3forte_funnel`; with that name the code
 would not find the database. Do not rename it to match the snippet.
 
-**Weekly email report.** A Cron Trigger (`[triggers] crons = ["0 8 * * 1"]`, Mondays
-08:00 UTC) calls `scheduled()`, which emails `encomendas@ssp3forte.com` the funnel for
-the last seven full days — up to yesterday, since today is incomplete — next to the
+**Weekly email report.** A Cron Trigger (`[triggers] crons = ["0 8 * * 1"]`) — **Sundays**
+08:00 UTC, not Mondays: Cloudflare numbers the weekdays from 1 = Sunday, which the
+report of Sun 15 Nov 2026 confirmed — calls `scheduled()`, which emails `encomendas@ssp3forte.com` the funnel for
+the last seven full days — Sunday to Saturday, up to yesterday — next to the
 seven before it, so each row carries a percentage change rather than a bare number.
 It sends nothing at all in a week with no events, and every failure path (no binding,
 no API key, Resend down) logs and returns instead of throwing. Cron Triggers work on
