@@ -54,6 +54,14 @@ Kept here so they survive between sessions. Remove an item when it is done.
   by robots.txt. Turning off the managed robots.txt does not change that; Pedro's
   father re-running his check will show whether "Block AI bots" / Bot Fight Mode in
   Cloudflare still needs switching off.
+- **`/br/` is not in Google's index** (checked 12 Dec 2026 with `site:ssp3forte.com` from
+  Pedro's phone): two results, `/` and `/en/`, both with current text — so "Google is
+  not indexing the site", as Pedro's father put it, is not so. The Brazilian page, the
+  largest market, is the one missing. Next step is Search Console's URL Inspection on
+  `https://ssp3forte.com/br/`: "Duplicate, Google chose different canonical" would mean
+  Google folded it into `/` (pt-PT and pt-BR text are close), "Discovered/Crawled –
+  not indexed" that it is merely waiting. Search Console is not set up for the site
+  yet; this environment cannot reach google.com.
 - **The NIF decision** — see *Who sells*.
 - **Funnel, read 16 Nov 2026** (30 days): 228 visits → 29 reached the form (87% lost
   before it) → 6 started → 3 sent → 3 recorded; one of the three is Pedro's test of
