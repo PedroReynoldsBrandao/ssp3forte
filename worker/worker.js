@@ -39,7 +39,7 @@ const PRODUCTS = {
   '1x':    { namePT: 'SSP3-Forte · 1 frasco',       nameEN: 'SSP3-Forte · 1 bottle',       qty: 1, pricePT: '€29,95', priceEN: '€29.95', code: 'SSP3-1X'    },
   '3x':    { namePT: 'SSP3-Forte · Kit 3 frascos',  nameEN: 'SSP3-Forte · 3-bottle kit',   qty: 3, pricePT: '€83,56', priceEN: '€83.56', code: 'SSP3-3X'    },
   '1x-br': { namePT: 'SSP3-Forte · 1 frasco',       nameEN: 'SSP3-Forte · 1 bottle',       qty: 1, pricePT: 'R$230',  priceEN: 'R$230',  code: 'SSP3-1X-BR' },
-  '3x-br': { namePT: 'SSP3-Forte · Kit 3 frascos',  nameEN: 'SSP3-Forte · 3-bottle kit',   qty: 3, pricePT: 'R$621',  priceEN: 'R$621',  code: 'SSP3-3X-BR' },
+  '3x-br': { namePT: 'SSP3-Forte · Kit 3 frascos',  nameEN: 'SSP3-Forte · 3-bottle kit',   qty: 3, pricePT: 'R$642',  priceEN: 'R$642',  code: 'SSP3-3X-BR' },
 };
 
 // ── Country code helper ──────────────────────────────────────────────────────

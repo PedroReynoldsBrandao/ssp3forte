@@ -38,8 +38,8 @@ Kept here so they survive between sessions. Remove an item when it is done.
 
 **Waiting on Pedro (actions only he can take)**
 
-- **Deploy the Worker with the 2027 prices**, at the same time as the site goes to
-  `main`. Until then the emails still say €80,86 / R$210 / R$567.
+- **Deploy the Worker with the 2027 prices.** The site went to `main` with them on
+  30 Dec 2026. Until the deploy the emails still say €80,86 / R$210 / R$567.
 - **A test order since the Worker deploy of 28 Nov 2026** (32.10 KiB, `f79ee44`, the
   last Worker change): one on `/br/` with Pedro's own address as the customer email
   lets the confirmation be read from here through his Gmail — Brazilian wording,
@@ -980,9 +980,9 @@ or hold a trademark. Nothing about it is published on the site and nothing shoul
 
 ## Pricing
 
-**2027 prices** (30 Dec 2026, Pedro's father): the euro kit discount went from 10% to
-7%, and the Brazilian bottle from R$210 to R$230. He gave the 7% under Portugal and no
-kit figure for Brazil, so the Brazilian kit keeps 10% (R$621); at 7% it would be R$642.
+**2027 prices** (30 Dec 2026): the kit discount went from 10% to 7% in both currencies,
+and the Brazilian bottle from R$210 to R$230. 7% off R$690 is R$641.70, rounded to R$642
+because the site and the emails show reais without cents.
 Older figures quoted elsewhere in this file (€80.86, R$210, R$567) are of their time.
 
 ### EUR prices
@@ -995,9 +995,9 @@ Older figures quoted elsewhere in this file (€80.86, R$210, R$567) are of thei
 | Product | Price |
 |---|---|
 | 1 frasco | R$230 |
-| Kit 3 frascos | R$621 (saves 10% off R$690) |
+| Kit 3 frascos | R$642 (saves 7% off R$690) |
 
-JS `PRICES` object: `{ '1x': 29.95, '3x': 83.56, '1x-br': 230, '3x-br': 621 }`
+JS `PRICES` object: `{ '1x': 29.95, '3x': 83.56, '1x-br': 230, '3x-br': 642 }`
 
 Shipping (EUR orders): Portugal €5.99, other countries €9.00. JS `SHIPPING` object:
 `{ PT: 5.99, BR: 9.00, default: 9.00 }`.
