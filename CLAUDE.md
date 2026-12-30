@@ -38,6 +38,8 @@ Kept here so they survive between sessions. Remove an item when it is done.
 
 **Waiting on Pedro (actions only he can take)**
 
+- **Deploy the Worker with the 2027 prices**, at the same time as the site goes to
+  `main`. Until then the emails still say €80,86 / R$210 / R$567.
 - **A test order since the Worker deploy of 28 Nov 2026** (32.10 KiB, `f79ee44`, the
   last Worker change): one on `/br/` with Pedro's own address as the customer email
   lets the confirmation be read from here through his Gmail — Brazilian wording,
@@ -76,8 +78,6 @@ Kept here so they survive between sessions. Remove an item when it is done.
 - The EN/INT form offers **no payment and no shipping method** ("To be confirmed").
 - **Honeypot** field against spam on the order form — spam counts as a sale in the
   funnel. *The order form has no spam protection*.
-- **Pix key** in the Brazilian confirmation email (needs the key from Pedro).
-- The city placeholder reads **"Lisboa"** when the country is Brazil.
 - `/stats` header should say "data since 13/10 — N days" instead of "last 30 days".
 - On `/en/` the site shows `€29,95` with a comma while the email shows `€29.95`.
 - A **live exchange rate** for Brazil — a third-party request on a site that makes
@@ -385,8 +385,8 @@ All three are built by `tools/gen_lang_pages.py` from **`fonte.html`**, which al
 rewrites `sitemap.xml`. Each gets its own `<html lang>`, `<title>`, meta description
 and canonical, the same full `hreflang` block, image paths made absolute (a relative
 `imgs/…` under `/br/` would look for `/br/imgs/`), its `<body class>` already set,
-and a `setLang()` call appended to the script — `setLang` also sets BRL pricing, the
-default country and the order anchor, and duplicating that is how things drift.
+and a `setLang()` call appended to the script — `setLang` also sets BRL pricing
+and the order anchor, and duplicating that is how things drift.
 
 **Each page carries only its own language** (Nov 2026). Until then all three pages
 held the text of all three languages, hidden by CSS — Google read the Brazilian and
@@ -548,6 +548,12 @@ submit again and create a duplicate. **Do not put the two sends back in one
 (none / customer / internal / both).
 
 ### Payment methods, and a price that was wrong in the email
+
+**Since 30 Dec 2026 each form has one payment option**, at Pedro's father's request:
+Portugal only "CTT envio à cobrança" (`ctt`), Brazil only bank transfer
+(`deposito-br`). Bank transfer for Portugal and Pix for Brazil were removed; do not
+bring them back unasked. The Worker keeps their labels for cached pages. What follows
+about Pix is history.
 
 **Pix was added for Brazil in Oct 2026**, as the first and pre-selected option, with
 bank transfer kept below it. Until then the only Brazilian option was a bank deposit.
@@ -974,19 +980,24 @@ or hold a trademark. Nothing about it is published on the site and nothing shoul
 
 ## Pricing
 
+**2027 prices** (30 Dec 2026, Pedro's father): the euro kit discount went from 10% to
+7%, and the Brazilian bottle from R$210 to R$230. He gave the 7% under Portugal and no
+kit figure for Brazil, so the Brazilian kit keeps 10% (R$621); at 7% it would be R$642.
+Older figures quoted elsewhere in this file (€80.86, R$210, R$567) are of their time.
+
 ### EUR prices
 | Product | Price |
 |---|---|
 | 1 frasco / bottle | €29.95 |
-| Kit 3 frascos / 3-bottle kit | €80.86 (saves 10% off €89.85) |
+| Kit 3 frascos / 3-bottle kit | €83.56 (saves 7% off €89.85) |
 
 ### BRL prices (R$) — shown when BR flag or BRL toggle is active
 | Product | Price |
 |---|---|
-| 1 frasco | R$210 |
-| Kit 3 frascos | R$567 (saves 10% off R$630) |
+| 1 frasco | R$230 |
+| Kit 3 frascos | R$621 (saves 10% off R$690) |
 
-JS `PRICES` object: `{ '1x': 29.95, '3x': 80.86, '1x-br': 210, '3x-br': 567 }`
+JS `PRICES` object: `{ '1x': 29.95, '3x': 83.56, '1x-br': 230, '3x-br': 621 }`
 
 Shipping (EUR orders): Portugal €5.99, other countries €9.00. JS `SHIPPING` object:
 `{ PT: 5.99, BR: 9.00, default: 9.00 }`.
@@ -999,9 +1010,9 @@ hand-written rate goes stale on its own with nobody watching, which is precisely
 the R$165 happened. The box therefore reads:
 
 ```
-Produto   R$210
+Produto   R$230
 Frete     €9,00
-Total     R$210 + €9,00
+Total     R$230 + €9,00
 ```
 
 with a line under it saying the shipping is converted at the day's rate and the amount
@@ -1016,8 +1027,14 @@ quietly.
 
 ## Order form behaviour
 
-- **Default country:** "Portugal" for PT/BR, empty for EN/EU
-- **BR flag / BRL checkbox:** activates `brl-pricing` body class, sets country to "Brasil", switches pricing display to BRL. Both the flag button and checkbox are kept in sync.
+- **Nothing is pre-filled, in any language** (30 Dec 2026, Pedro's father: the
+  pre-filled form confused customers). No default country, no `placeholder` examples,
+  no radio already chosen. The payment and shipping radios are `required` instead, so
+  an order cannot arrive without them. **Do not reintroduce defaults or placeholders.**
+  A product is only selected if the customer pressed that product's order button.
+- **Total box:** shows as soon as a product is chosen; on the Portuguese form it reads
+  "€29,95 + envio" until a shipping method is ticked, never guessing from the country.
+- **BR flag / BRL checkbox:** activates `brl-pricing` body class, switches pricing display to BRL. Both the flag button and checkbox are kept in sync.
 - **Submit:** async fetch to Worker; shows success message on screen on success, alert with support email on failure
 
 **The product list is built, not shown as written** (Oct 2026). The four `<option>`
@@ -1055,14 +1072,11 @@ the browser kept the *last*: Pix and air mail, both in the hidden Brazilian bloc
 as **"Payment: Pix"**. (Before Pix existed the same bug sent `deposito-br`, which read
 plausibly enough that nobody noticed.)
 
-The defaults are now `data-omissao`, not `checked`, and `sincronizarPagamento()`
-unchecks and disables every radio that is not visible — a disabled input is not
-submitted — then applies the visible block's default if nothing in the group is
-chosen. It runs on load, at the top of every `updateTotal()` (which `setLang()` and
-`toggleBRL()` already call) and once more in `submitOrder()`. **Do not put `checked`
-back on any of these radios.** Verified in the browser: PT sends deposito/portugal, BR
-pix/correio-aereo, switching the reais box on and off flips between the two, and EN
-sends neither.
+There are no defaults any more. `sincronizarPagamento()` unchecks and disables every
+radio that is not visible — a disabled input is neither submitted nor required. It runs
+on load, at the top of every `updateTotal()` (which `setLang()` and `toggleBRL()`
+already call) and once more in `submitOrder()`. **Do not put `checked` back on any of
+these radios.**
 
 The same pass found that the payment heading label had been wired to the **Notes**
 box (`for="f-notes"`): the regex that added the `for` attributes ran, non-greedy but
@@ -1071,8 +1085,7 @@ now checked to point at a control in its own `.form-group`.
 
 **Still open in this form:** an EN/EU visitor is offered no payment method and no
 shipping method at all — both blocks are Portugal-only or Brazil-only, so the order
-reaches `orders@` with neither set. And the city placeholder reads "Lisboa" even when
-the country field says "Brasil".
+reaches `orders@` with neither set.
 
 ## Deployment
 
@@ -1163,7 +1176,7 @@ be stated.
 - `font-size: 110%` on `html` and `font-size: 18px` on `body` set the baseline; don't shrink these.
 - Ingredient images use a click-to-zoom lightbox (`#lightbox`).
 - The `currentRegion` JS variable tracks `'pt'`, `'br'`, or `'eu'` — maps to body classes `lang-pt`, `lang-br`, `lang-en`.
-- `setLang(region)` sets `body.className` to `lang-pt`, `lang-br`, or `lang-en` and syncs all UI state (BRL toggle, country input, active flag buttons, order link href).
+- `setLang(region)` sets `body.className` to `lang-pt`, `lang-br`, or `lang-en` and syncs all UI state (BRL toggle, active flag buttons, order link href).
 - The `#encomenda` section ID becomes `#order` when EN is active (swapped by `setLang`); the top-nav order link href is updated in sync.
 - PT/BR-only features (info modal, "Saber mais" dropdown, blog CTA in FAQ) use `[data-lang="pt"]` / `[data-lang="br"]` blocks — invisible to EN visitors automatically.
 - `.btn-blog` — special class on Blog buttons for visual emphasis (gold border, bold, hover fills gold).

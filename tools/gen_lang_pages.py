@@ -34,8 +34,8 @@ O que cada pagina recebe
     hreflang completo, igual nas tres
   - os caminhos de imagens em absoluto nas subpastas: em /br/ um "imgs/..."
     relativo procuraria /br/imgs/
-  - uma chamada a setLang() no fim do script, que trata dos precos em reais, do
-    pais por omissao e da ancora da encomenda; repetir isso aqui seria mais uma
+  - uma chamada a setLang() no fim do script, que trata dos precos em reais
+    e da ancora da encomenda; repetir isso aqui seria mais uma
     copia para ficar dessincronizada
   - sem os comentarios HTML da origem (notas internas, marcadores dos geradores);
     os do <script> e do <style> ficam, porque cortar dentro de JS e arriscado

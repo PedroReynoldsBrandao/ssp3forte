@@ -12,9 +12,11 @@ const RESEND_API = 'https://api.resend.com/emails';
 
 // ── Payment / shipping label helpers ────────────────────────────────────────
 function paymentLabel(val, lang) {
+  // 'deposito' e 'pix' sairam do site em Dez/2026; ficam aqui para uma pagina
+  // em cache que ainda os envie chegar com o nome por extenso.
   const map = {
     'deposito':    { pt: 'Depósito ou Transferência bancária',             en: 'Bank deposit or transfer' },
-    'ctt':         { pt: 'CTT à cobrança postal',                        en: 'CTT cash on delivery (postal)' },
+    'ctt':         { pt: 'CTT envio à cobrança',                         en: 'CTT cash on delivery (postal)' },
     'deposito-br': { pt: 'Depósito ou transferência bancária',            en: 'Bank deposit or transfer' },
     'pix':         { pt: 'Pix',                                            en: 'Pix' },
   };
@@ -35,9 +37,9 @@ function shippingLabel(val, lang) {
 // ── Product catalogue ────────────────────────────────────────────────────────
 const PRODUCTS = {
   '1x':    { namePT: 'SSP3-Forte · 1 frasco',       nameEN: 'SSP3-Forte · 1 bottle',       qty: 1, pricePT: '€29,95', priceEN: '€29.95', code: 'SSP3-1X'    },
-  '3x':    { namePT: 'SSP3-Forte · Kit 3 frascos',  nameEN: 'SSP3-Forte · 3-bottle kit',   qty: 3, pricePT: '€80,86', priceEN: '€80.86', code: 'SSP3-3X'    },
-  '1x-br': { namePT: 'SSP3-Forte · 1 frasco',       nameEN: 'SSP3-Forte · 1 bottle',       qty: 1, pricePT: 'R$210',  priceEN: 'R$210',  code: 'SSP3-1X-BR' },
-  '3x-br': { namePT: 'SSP3-Forte · Kit 3 frascos',  nameEN: 'SSP3-Forte · 3-bottle kit',   qty: 3, pricePT: 'R$567',  priceEN: 'R$567',  code: 'SSP3-3X-BR' },
+  '3x':    { namePT: 'SSP3-Forte · Kit 3 frascos',  nameEN: 'SSP3-Forte · 3-bottle kit',   qty: 3, pricePT: '€83,56', priceEN: '€83.56', code: 'SSP3-3X'    },
+  '1x-br': { namePT: 'SSP3-Forte · 1 frasco',       nameEN: 'SSP3-Forte · 1 bottle',       qty: 1, pricePT: 'R$230',  priceEN: 'R$230',  code: 'SSP3-1X-BR' },
+  '3x-br': { namePT: 'SSP3-Forte · Kit 3 frascos',  nameEN: 'SSP3-Forte · 3-bottle kit',   qty: 3, pricePT: 'R$621',  priceEN: 'R$621',  code: 'SSP3-3X-BR' },
 };
 
 // ── Country code helper ──────────────────────────────────────────────────────

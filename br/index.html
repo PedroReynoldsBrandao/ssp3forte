@@ -64,7 +64,7 @@
         {
           "@type": "Offer",
           "name": "Kit 3 frascos",
-          "price": "80.86",
+          "price": "83.56",
           "priceCurrency": "EUR",
           "availability": "https://schema.org/InStock",
           "url": "https://ssp3forte.com/#precos",
@@ -75,7 +75,7 @@
         {
           "@type": "Offer",
           "name": "1 frasco",
-          "price": "210",
+          "price": "230",
           "priceCurrency": "BRL",
           "availability": "https://schema.org/InStock",
           "url": "https://ssp3forte.com/#precos",
@@ -86,7 +86,7 @@
         {
           "@type": "Offer",
           "name": "Kit 3 frascos",
-          "price": "567",
+          "price": "621",
           "priceCurrency": "BRL",
           "availability": "https://schema.org/InStock",
           "url": "https://ssp3forte.com/#precos",
@@ -1560,9 +1560,9 @@
           </div>
           <div class="pricing-card featured">
             <div class="pricing-badge">Melhor custo-benefício</div>
-            <p class="pricing-title">SSP3-Forte · Kit 3 frascos · 10% de desconto</p>
-            <p class="pricing-price"><sup>€</sup>80<small>,86</small></p>
-            <p class="pricing-old">€89,85 · economize 10%</p>
+            <p class="pricing-title">SSP3-Forte · Kit 3 frascos · 7% de desconto</p>
+            <p class="pricing-price"><sup>€</sup>83<small>,56</small></p>
+            <p class="pricing-old">€89,85 · economize 7%</p>
             <p class="pricing-desc">180 cápsulas · 3 meses. Recomendado para bons resultados.</p>
             <a href="#encomenda" class="btn-order" onclick="selectProduct('3x')">Comprar agora</a>
           </div>
@@ -1575,15 +1575,15 @@
       <div class="pricing-grid">
         <div class="pricing-card">
           <p class="pricing-title">SSP3-Forte · 1 frasco</p>
-          <p class="pricing-price"><sup>R$</sup>210</p>
+          <p class="pricing-price"><sup>R$</sup>230</p>
           <p class="pricing-desc">60 cápsulas · dose para 1 mês.</p>
           <a href="#encomenda" class="btn-order" onclick="selectProduct('1x-br')">Faça o Pedido</a>
         </div>
         <div class="pricing-card featured">
           <div class="pricing-badge">Melhor valor</div>
           <p class="pricing-title">SSP3-Forte · Kit 3 frascos · 10% de desconto</p>
-          <p class="pricing-price"><sup>R$</sup>567</p>
-          <p class="pricing-old">R$630 · economize 10%</p>
+          <p class="pricing-price"><sup>R$</sup>621</p>
+          <p class="pricing-old">R$690 · economize 10%</p>
           <p class="pricing-desc">180 cápsulas · 3 meses. Recomendado para bons resultados.</p>
           <a href="#encomenda" class="btn-order" onclick="selectProduct('3x-br')">Faça o Pedido</a>
         </div>
@@ -1609,11 +1609,11 @@
             <span data-lang-inline="pt">Nome completo</span>
 
           </label>
-          <input id="f-name" type="text" name="name" required placeholder="João Silva">
+          <input id="f-name" type="text" name="name" required>
         </div>
         <div class="form-group">
           <label for="f-email">Email</label>
-          <input id="f-email" type="email" name="email" required placeholder="joao@email.com">
+          <input id="f-email" type="email" name="email" required>
         </div>
       </div>
       <div class="form-row">
@@ -1622,7 +1622,7 @@
             <span data-lang-inline="pt">País</span>
 
           </label>
-          <input id="f-country" type="text" name="country" required oninput="updateTotal()" placeholder="ex: Portugal, Brasil, França…" value="Portugal">
+          <input id="f-country" type="text" name="country" required>
         </div>
         <div class="form-group">
           <label for="f-dob">
@@ -1641,9 +1641,9 @@
         <select name="product" id="productSelect" required onchange="updateTotal()">
           <option value="">—</option>
           <option value="1x">SSP3-Forte · 1 frasco — €29,95</option>
-          <option value="3x">SSP3-Forte · Kit 3 frascos — €80,86</option>
-          <option value="1x-br">SSP3-Forte · 1 frasco — R$210</option>
-          <option value="3x-br">SSP3-Forte · Kit 3 frascos — R$567</option>
+          <option value="3x">SSP3-Forte · Kit 3 frascos — €83,56</option>
+          <option value="1x-br">SSP3-Forte · 1 frasco — R$230</option>
+          <option value="3x-br">SSP3-Forte · Kit 3 frascos — R$621</option>
         </select>
       </div>
       <div class="form-group">
@@ -1651,7 +1651,7 @@
           <span data-lang-inline="pt">Endereço de entrega</span>
 
         </label>
-        <input id="f-address" type="text" name="address" required placeholder="Rua / Street, nº">
+        <input id="f-address" type="text" name="address" required>
       </div>
       <div class="form-row">
         <div class="form-group">
@@ -1660,14 +1660,14 @@
 
             <span class="campo-opc"><span data-lang-inline="pt">(opcional)</span></span>
           </label>
-          <input id="f-postal" type="text" name="postal" placeholder="0000-000">
+          <input id="f-postal" type="text" name="postal">
         </div>
         <div class="form-group">
           <label for="f-city">
             <span data-lang-inline="pt">Cidade</span>
 
           </label>
-          <input id="f-city" type="text" name="city" required placeholder="Lisboa">
+          <input id="f-city" type="text" name="city" required>
         </div>
       </div>
       <div class="form-row">
@@ -1677,7 +1677,7 @@
 
             <span class="campo-opc"><span data-lang-inline="pt">(opcional)</span></span>
           </label>
-          <input id="f-state" type="text" name="state" placeholder="">
+          <input id="f-state" type="text" name="state">
         </div>
         <div class="form-group">
           <label for="f-phone">
@@ -1685,7 +1685,7 @@
 
             <span class="campo-opc"><span data-lang-inline="pt">(opcional)</span></span>
           </label>
-          <input id="f-phone" type="tel" name="phone" placeholder="+351 912 000 000">
+          <input id="f-phone" type="tel" name="phone">
         </div>
       </div>
       <div class="shipping-calc" id="shippingCalc">
@@ -1712,12 +1712,8 @@
             <label>Selecione a forma de pagamento</label>
             <div class="payment-opts">
               <label class="payment-opt">
-                <input type="radio" name="paymentMethod" value="deposito" onchange="updateTotal()" data-omissao>
-                Depósito ou Transferência bancária
-              </label>
-              <label class="payment-opt">
-                <input type="radio" name="paymentMethod" value="ctt" onchange="updateTotal()">
-                CTT à cobrança postal
+                <input type="radio" name="paymentMethod" value="ctt" required onchange="updateTotal()">
+                CTT envio à cobrança
               </label>
             </div>
           </div>
@@ -1725,11 +1721,11 @@
             <label>Escolha uma forma de envio</label>
             <div class="payment-opts">
               <label class="payment-opt">
-                <input type="radio" name="shippingMethod" value="portugal" onchange="updateTotal()" data-omissao>
+                <input type="radio" name="shippingMethod" value="portugal" required onchange="updateTotal()">
                 Para Portugal, por correios registado à cobrança (+ €5,99)
               </label>
               <label class="payment-opt">
-                <input type="radio" name="shippingMethod" value="europa" onchange="updateTotal()">
+                <input type="radio" name="shippingMethod" value="europa" required onchange="updateTotal()">
                 Resto da Europa, correio registado (+ €9,00)
               </label>
             </div>
@@ -1740,11 +1736,7 @@
             <label>Escolha a forma de pagamento</label>
             <div class="payment-opts">
               <label class="payment-opt">
-                <input type="radio" name="paymentMethod" value="pix" data-omissao>
-                Desejo pagar por <strong>Pix</strong>, enviar a chave para o meu email.
-              </label>
-              <label class="payment-opt">
-                <input type="radio" name="paymentMethod" value="deposito-br">
+                <input type="radio" name="paymentMethod" value="deposito-br" required>
                 Desejo pagar por depósito ou transferência bancária, enviar os dados para o meu email.
               </label>
             </div>
@@ -1753,7 +1745,7 @@
             <label>Escolha um método de frete</label>
             <div class="payment-opts">
               <label class="payment-opt">
-                <input type="radio" name="shippingMethod" value="correio-aereo" data-omissao>
+                <input type="radio" name="shippingMethod" value="correio-aereo" required>
                 Frete por correio aéreo - Entrega em mão (+ €9,00)
               </label>
             </div>
@@ -1767,7 +1759,7 @@
 
             <span class="campo-opc"><span data-lang-inline="pt">(opcional)</span></span>
           </label>
-        <textarea id="f-notes" name="notes" rows="2" placeholder=""></textarea>
+        <textarea id="f-notes" name="notes" rows="2"></textarea>
       </div>
       <p class="form-note">
         <span data-lang-inline="pt">Ao submeter este formulário aceita ser contactado pela Naturalfarma para processar o seu pedido. Os seus dados não são partilhados com terceiros.</span>
@@ -1921,7 +1913,7 @@
 <a class="whatsapp-btn" data-lang-inline="br" href="https://wa.me/351969658376?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20SSP3-Forte." target="_blank" rel="noopener" aria-label="Fale com a gente pelo WhatsApp" title="Fale com a gente pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 
 <script>
-const PRICES = { '1x': 29.95, '3x': 80.86, '1x-br': 210, '3x-br': 567 };
+const PRICES = { '1x': 29.95, '3x': 83.56, '1x-br': 230, '3x-br': 621 };
 /* O frete do Brasil esta em EUROS, como os outros: e assim que e cobrado, e
    convertido no cambio do dia. Nao ha aqui uma taxa de cambio de proposito --
    uma taxa escrita a mao envelhece sozinha e ninguem repara, que e exactamente
@@ -2069,12 +2061,6 @@ function setLang(region) {
 
   aplicarOpcoesDeProduto();
 
-  const countryInput = document.querySelector('[name="country"]');
-  if (countryInput) {
-    if (region === 'br') countryInput.value = 'Brasil';
-    else if (region === 'eu' || region === 'world') countryInput.value = '';
-    else countryInput.value = 'Portugal';
-  }
   updateTotal();
 }
 
@@ -2102,10 +2088,6 @@ function toggleBRL(checked) {
     const btn = document.getElementById('btn-' + r);
     if (btn) btn.classList.toggle('active', r === currentRegion);
   });
-  const countryInput = document.querySelector('[name="country"]');
-  if (countryInput) {
-    countryInput.value = checked ? 'Brasil' : (currentRegion === 'eu' ? '' : 'Portugal');
-  }
   updateTotal();
 }
 
@@ -2142,33 +2124,24 @@ function valorEscolhido(nome) {
    enviava "Pix" sem nunca o ter visto. Aconteceu em 18/10/2026.
 
    Agora so o bloco visivel conta: os radios escondidos ficam desmarcados e
-   desactivados (um input desactivado nao segue no formulario), e a opcao por
-   omissao (data-omissao) so e aplicada se estiver visivel e nada do grupo estiver
-   escolhido. Corre ao carregar, em cada updateTotal -- que o setLang e o
+   desactivados (um input desactivado nao segue no formulario nem e obrigatorio).
+   Desde Dez/2026 nenhuma opcao vem marcada: os radios sao required e e o cliente
+   que escolhe. Corre ao carregar, em cada updateTotal -- que o setLang e o
    toggleBRL ja chamam -- e uma ultima vez antes de enviar. */
 function sincronizarPagamento() {
-  const radios = document.querySelectorAll('#orderForm input[type="radio"]');
-  const grupos = {};
-  radios.forEach(function (r) {
+  document.querySelectorAll('#orderForm input[type="radio"]').forEach(function (r) {
     const visivel = r.offsetParent !== null;
-    if (!visivel) { r.checked = false; r.disabled = true; }
-    else { r.disabled = false; (grupos[r.name] = grupos[r.name] || []).push(r); }
-  });
-  Object.keys(grupos).forEach(function (nome) {
-    const g = grupos[nome];
-    if (g.some(function (r) { return r.checked; })) return;
-    const omissao = g.filter(function (r) { return r.hasAttribute('data-omissao'); })[0];
-    if (omissao) omissao.checked = true;
+    if (!visivel) r.checked = false;
+    r.disabled = !visivel;
   });
 }
 
 function updateTotal() {
   sincronizarPagamento();
   const product = document.getElementById('productSelect').value;
-  const country = document.querySelector('[name="country"]').value;
   const calc = document.getElementById('shippingCalc');
   const isEU = currentRegion === 'eu' || currentRegion === 'world';
-  if (!product || (!country && !isEU)) { calc.classList.remove('visible'); return; }
+  if (!product) { calc.classList.remove('visible'); return; }
   const isBR = product.endsWith('-br');
   const productPrice = PRICES[product] || 0;
   const curr = CURRENCY[product] || '€';
@@ -2178,7 +2151,7 @@ function updateTotal() {
   if (nota) nota.style.display = isBR ? 'block' : 'none';
   if (isBR) {
     /* O produto tem preco fixo em reais e o frete e cobrado em euros, logo nao
-       ha um total numa so moeda sem inventar um cambio. "R$210 + €9,00" nao e
+       ha um total numa so moeda sem inventar um cambio. "R$230 + €9,00" nao e
        bonito, mas e um valor que a pessoa conhece: ate Out/2026 dizia aqui "a
        confirmar", ou seja, pedia-se 13 campos a quem nao sabia quanto ia pagar. */
     document.getElementById('calcShipping').textContent = fmt(SHIPPING.BR, '€');
@@ -2189,13 +2162,16 @@ function updateTotal() {
     document.getElementById('calcShipping').textContent = fmt(shippingPrice, '€');
     document.getElementById('calcTotal').textContent = fmt(productPrice + shippingPrice, '€');
   } else {
-    let shippingPrice;
-    const shippingRadio = valorEscolhido('shippingMethod');
-    if (shippingRadio === 'portugal') shippingPrice = SHIPPING.PT;
-    else if (shippingRadio === 'europa') shippingPrice = SHIPPING.default;
-    else shippingPrice = country.toLowerCase().includes('port') ? SHIPPING.PT : SHIPPING.default;
-    document.getElementById('calcShipping').textContent = fmt(shippingPrice, '€');
-    document.getElementById('calcTotal').textContent = fmt(productPrice + shippingPrice, '€');
+    /* Os portes seguem o que o cliente marcou. Enquanto nao marcar, nao se
+       adivinha: diz-se que faltam somar. */
+    const metodo = valorEscolhido('shippingMethod');
+    const shippingPrice = metodo === 'portugal' ? SHIPPING.PT
+                        : metodo === 'europa' ? SHIPPING.default : null;
+    document.getElementById('calcShipping').textContent =
+      shippingPrice === null ? '—' : fmt(shippingPrice, '€');
+    document.getElementById('calcTotal').textContent =
+      shippingPrice === null ? fmt(productPrice, '€') + ' + envio'
+                             : fmt(productPrice + shippingPrice, '€');
   }
   calc.classList.add('visible');
 }
@@ -2824,7 +2800,7 @@ funnelEvent('view');
   </div>
 </div>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"560644b39d6743d4ba01aab270c4c1bf"}'></script>
-<!-- gerado de fonte.html sha1:fd542bd4709a7cc318efa2a1fd114ec50796db30 -->
+<!-- gerado de fonte.html sha1:27982b038f23c7f5c1a92dbbd553dbc11918ecc2 -->
 </body>
 </html>
 

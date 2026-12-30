@@ -135,6 +135,23 @@ def conferir_riscados(precos, html, falhas):
                 % (linha, escrito, formata(base, c), formata(base * 3, c)))
 
 
+def conferir_desconto(precos, html, falhas):
+    """A percentagem escrita nos cartoes do kit ("7% de desconto", "poupa 7%").
+
+    Euros e reais podem ter descontos diferentes, por isso cada cartao e
+    comparado com os precos da sua moeda."""
+    for m in re.finditer(r'<p class="pricing-title">[^<]*?(\d+)%[^<]*</p>\s*'
+                         r'<p class="pricing-price"><sup>(€|R\$)</sup>.*?</p>\s*'
+                         r'<p class="pricing-old">[^<]*?(\d+)%', html):
+        um, kit = ("1x-br", "3x-br") if m.group(2) == "R$" else ("1x", "3x")
+        certo = round(100 * (1 - precos[kit] / (3 * precos[um])))
+        linha = html[:m.start()].count("\n") + 1
+        for escrito in (m.group(1), m.group(3)):
+            if int(escrito) != certo:
+                falhas.append("fonte.html:%d o cartao diz %s%% de desconto, mas os "
+                              "precos dao %d%%" % (linha, escrito, certo))
+
+
 def conferir_opcoes(precos, html, falhas):
     """As <option> do formulario e o mapa OPT que as renomeia."""
     for m in re.finditer(r'<option value="([^"]+)">([^<]*)</option>', html):
@@ -285,6 +302,7 @@ def main():
     conferir_worker(precos, js, falhas)
     conferir_cartoes(precos, html, falhas)
     conferir_riscados(precos, html, falhas)
+    conferir_desconto(precos, html, falhas)
     conferir_opcoes(precos, html, falhas)
     conferir_portes_do_worker(portes, js, falhas)
     conferir_dados_estruturados(precos, html, falhas)
