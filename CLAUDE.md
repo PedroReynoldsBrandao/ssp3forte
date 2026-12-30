@@ -49,9 +49,6 @@ Kept here so they survive between sessions. Remove an item when it is done.
   `in:anywhere "Novo pedido 2026110201"` in that mailbox (the test order of 2 Nov), or
   Cloudflare → Email → Email Routing → Activity Log. Then a fresh test order after the
   deploy above.
-- **Check the live site after the one-language pages (`035499a`)**: `/`, `/br/`, `/en/`
-  look as before, and `ssp3forte.com/fonte.html` answers **404**. This environment
-  cannot reach ssp3forte.com through its proxy, so the 404 has not been seen.
 - **Perplexity** was reported blocked by Cloudflare's network-level bot blocking, not
   by robots.txt. Turning off the managed robots.txt does not change that; Pedro's
   father re-running his check will show whether "Block AI bots" / Bot Fight Mode in
@@ -127,7 +124,7 @@ cd ssp3forte
 
 **Deploying**
 
-- **Site:** `python tools/gen_lang_pages.py`, then `python tools/check_prices.py`, then push to `main`. GitHub Pages rebuilds in roughly 30–90 seconds. Confirm with `curl -s https://ssp3forte.com/ | grep <something you changed>` rather than trusting the push.
+- **Site:** `python tools/gen_lang_pages.py`, then `python tools/check_prices.py`, then push to `main`. GitHub Pages rebuilds in roughly 30–90 seconds. Confirm with `curl -s https://ssp3forte.com/ | grep <something you changed>` rather than trusting the push. The cloud environment can reach ssp3forte.com since 30 Dec 2026 (`fonte.html` answers 404 there, as it should). That day a build sat queued for over an hour with no GitHub runner assigned, so the push had gone through and the live site still showed the old prices.
 - **Worker:** `cd worker && npx wrangler deploy`. On Windows PowerShell the execution policy blocks the `npx.ps1` shim — use `npx.cmd wrangler deploy`. **The only config is `worker/wrangler.toml`, and `worker/` is the directory you deploy from.** A `wrangler.jsonc` used to sit at the repo root — same worker name, pointing at the same script, but with no bindings and no cron. Deploying from the root picked it up and shipped a Worker with `env.FUNNEL` undefined, reporting a clean "uploaded" with no bindings listed. It cost a debugging round in Oct 2026 and was deleted. **Do not recreate a second config.** After every deploy, read the bindings Wrangler lists back:
 
 ```
