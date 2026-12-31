@@ -1031,6 +1031,10 @@ quietly.
   A product is only selected if the customer pressed that product's order button.
 - **Total box:** shows as soon as a product is chosen; on the Portuguese form it reads
   "€29,95 + envio" until a shipping method is ticked, never guessing from the country.
+- **The Portuguese form ships to Portugal only** (31 Dec 2026). Its one payment option is
+  CTT cash on delivery, which is not available abroad, so "Resto da Europa" was removed
+  and a line under the shipping option sends other countries to the English form. The
+  Worker keeps the `europa` label: it prices the English orders, which carry no method.
 - **BR flag / BRL checkbox:** activates `brl-pricing` body class, switches pricing display to BRL. Both the flag button and checkbox are kept in sync.
 - **Submit:** async fetch to Worker; shows success message on screen on success, alert with support email on failure
 

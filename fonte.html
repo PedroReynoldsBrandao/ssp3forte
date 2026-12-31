@@ -1995,11 +1995,8 @@
                 <input type="radio" name="shippingMethod" value="portugal" required onchange="updateTotal()">
                 Para Portugal, por correios registado à cobrança (+ €5,99)
               </label>
-              <label class="payment-opt">
-                <input type="radio" name="shippingMethod" value="europa" required onchange="updateTotal()">
-                Resto da Europa, correio registado (+ €9,00)
-              </label>
             </div>
+            <p class="form-note" style="margin-top:0.5rem;">Vive noutro país? Encomende pelo <a href="/en/#order" onclick="location.hash='encomenda'; return irParaLingua('eu')">formulário em inglês</a>.</p>
           </div>
         </div>
         <div class="br-only-payment">
@@ -2594,8 +2591,7 @@ function updateTotal() {
     /* Os portes seguem o que o cliente marcou. Enquanto nao marcar, nao se
        adivinha: diz-se que faltam somar. */
     const metodo = valorEscolhido('shippingMethod');
-    const shippingPrice = metodo === 'portugal' ? SHIPPING.PT
-                        : metodo === 'europa' ? SHIPPING.default : null;
+    const shippingPrice = metodo === 'portugal' ? SHIPPING.PT : null;
     document.getElementById('calcShipping').textContent =
       shippingPrice === null ? '—' : fmt(shippingPrice, '€');
     document.getElementById('calcTotal').textContent =
