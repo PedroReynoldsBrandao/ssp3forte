@@ -32,23 +32,17 @@ The detail behind each is further down; this is the list to read first.
 6. **The script must parse as ES2017.** One syntax error kills the order form
    silently. Check with acorn. *The script must parse on a 2017 browser*.
 
-## Pending and open items (as of 11 Nov 2026)
+## Pending and open items (as of 1 Jan 2027)
 
 Kept here so they survive between sessions. Remove an item when it is done.
 
 **Waiting on Pedro (actions only he can take)**
 
-- **Deploy the Worker with the 2027 prices.** The site went to `main` with them on
-  30 Dec 2026. Until the deploy the emails still say €80,86 / R$210 / R$567.
-- **A test order since the Worker deploy of 28 Nov 2026** (32.10 KiB, `f79ee44`, the
-  last Worker change): one on `/br/` with Pedro's own address as the customer email
-  lets the confirmation be read from here through his Gmail — Brazilian wording,
-  total `R$… + €9,00`, `SSP3-Forte(BR)` in the number.
 - **Confirm the internal order emails reach `leptix@gmail.com`.** Never verified from
   here — the Gmail connector reaches only Pedro's own account. Ways to check: search
   `in:anywhere "Novo pedido 2026110201"` in that mailbox (the test order of 2 Nov), or
-  Cloudflare → Email → Email Routing → Activity Log. Then a fresh test order after the
-  deploy above.
+  Cloudflare → Email → Email Routing → Activity Log. The latest test order is
+  `2027010101` (1 Jan 2027).
 - **Perplexity** was reported blocked by Cloudflare's network-level bot blocking, not
   by robots.txt. Turning off the managed robots.txt does not change that; Pedro's
   father re-running his check will show whether "Block AI bots" / Bot Fight Mode in
@@ -980,6 +974,8 @@ or hold a trademark. Nothing about it is published on the site and nothing shoul
 **2027 prices** (30 Dec 2026): the kit discount went from 10% to 7% in both currencies,
 and the Brazilian bottle from R$210 to R$230. 7% off R$690 is R$641.70, rounded to R$642
 because the site and the emails show reais without cents.
+Worker deployed 1 Jan 2027 and confirmed with a real test order on the live Worker
+(`2027010101`): the customer's email read R$642 + €9,00, in Brazilian wording.
 Older figures quoted elsewhere in this file (€80.86, R$210, R$567) are of their time.
 
 ### EUR prices
